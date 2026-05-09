@@ -1,29 +1,27 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import ProductStory from "./components/ProductStory";
-import Features from "./components/Features";
-import HowItWorks from "./components/HowItWorks";
-import SocialProof from "./components/SocialProof";
-import UseCases from "./components/UseCases";
-import Pricing from "./components/Pricing";
-import FinalCTA from "./components/FinalCTA";
-import Footer from "./components/Footer";
+import StageNav from "./components/StageNav";
+import DocumentStage from "./components/DocumentStage";
+import RoutingFlow from "./components/RoutingFlow";
+import AuditTimeline from "./components/AuditTimeline";
+import ComplianceWall from "./components/ComplianceWall";
+import EnvelopeCases from "./components/EnvelopeCases";
+import PlanLedger from "./components/PlanLedger";
+import SealCTA from "./components/SealCTA";
+import LawFooter from "./components/LawFooter";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-bg text-ink overflow-x-clip">
-      <Navbar />
+    <div className="min-h-screen bg-bg text-ink">
+      <StageNav />
       <main>
-        <Hero />
-        <ProductStory />
-        <Features />
-        <HowItWorks />
-        <SocialProof />
-        <UseCases />
-        <Pricing />
-        <FinalCTA />
+        <DocumentStage />
+        <RoutingFlow />
+        <AuditTimeline />
+        <ComplianceWall />
+        <EnvelopeCases />
+        <PlanLedger />
+        <SealCTA />
       </main>
-      <Footer />
+      <LawFooter />
     </div>
   );
 }

@@ -2,81 +2,70 @@
 
 @theme {
   --color-bg: #0a0e14;
-  --color-bg-soft: #0f141d;
-  --color-bg-elev: #131a26;
-  --color-surface: rgba(255, 255, 255, 0.03);
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-bg-2: #0e1320;
+  --color-bg-3: #131a2a;
+  --color-bg-4: #1a2238;
 
-  --color-ink: #f5f5f7;
-  --color-ink-muted: #a8a8b3;
-  --color-ink-dim: #6e6e7a;
+  --color-paper: #f7f4ec;
+  --color-paper-2: #ece8da;
+  --color-paper-3: #ddd6c4;
+  --color-paper-rule: rgba(20, 25, 40, 0.18);
 
-  --color-brand: #475569;
-  --color-brand-bright: #94a3b8;
-  --color-brand-soft: rgba(71, 85, 105, 0.18);
-  --color-brand-glow: rgba(71, 85, 105, 0.4);
+  --color-rule: rgba(178, 198, 225, 0.08);
+  --color-rule-strong: rgba(178, 198, 225, 0.18);
+  --color-rule-stronger: rgba(178, 198, 225, 0.28);
 
-  --color-accent: #0ea5e9;
-  --color-accent-soft: rgba(14, 165, 233, 0.16);
-  --color-accent-glow: rgba(14, 165, 233, 0.4);
+  --color-ink: #eaeefb;
+  --color-ink-muted: #95a0bb;
+  --color-ink-dim: #5b6480;
+  --color-ink-paper: #1a1f2e;
+  --color-ink-paper-muted: #4d5567;
 
-  --font-display: "Inter", "Manrope", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-sky: #0ea5e9;
+  --color-sky-2: #38bdf8;
+  --color-slate: #475569;
+  --color-slate-2: #94a3b8;
+  --color-emerald: #10b981;
+  --color-emerald-2: #34d399;
+  --color-amber: #f59e0b;
+  --color-rose: #f43f5e;
+  --color-violet: #8b5cf6;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, ui-serif, serif;
+  --font-sans: "Inter", "Söhne", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --font-script: "Caveat", "Patrick Hand", cursive;
 }
 
-html {
-  background: var(--color-bg);
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
-}
+html { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
 
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-ink);
-}
-
-::selection {
-  background: var(--color-brand);
-  color: #fff;
-}
+::selection { background: var(--color-sky); color: white; }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
-/* subtle ambient grain */
-.grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-size: 200px 200px;
+@keyframes float-paper { 0%, 100% { transform: translateY(0) rotate(-1.4deg); } 50% { transform: translateY(-8px) rotate(-1.4deg); } }
+.float-paper { animation: float-paper 6s ease-in-out infinite; }
+
+@keyframes pen-stroke {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+.pen-stroke {
+  stroke-dasharray: 600;
+  animation: pen-stroke 4s ease-out infinite;
 }
 
-@keyframes pulse-soft {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 1; }
+@keyframes seal-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
+.seal-spin { animation: seal-spin 30s linear infinite; transform-origin: center; }
 
-@keyframes float-slow {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(20px, -16px); }
-}
+@keyframes glow-soft { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.7; } }
+.glow-soft { animation: glow-soft 5s ease-in-out infinite; }
 
-@keyframes drift {
-  0%, 100% { transform: translateX(0) scale(1); }
-  50% { transform: translateX(40px) scale(1.05); }
-}
-
-.animate-pulse-soft { animation: pulse-soft 2.6s ease-in-out infinite; }
-.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
-.animate-drift { animation: drift 18s ease-in-out infinite; }
+@keyframes step-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.step-in { animation: step-in 600ms ease-out both; }
